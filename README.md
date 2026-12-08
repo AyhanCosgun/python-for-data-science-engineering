@@ -1,4 +1,4 @@
-# Python Data Science Engineering
+# Python for Data Science Engineering
 
 A structured set of Python exercises covering core language features, array and image processing, tabular data analysis, object-oriented programming, decorators, and closures. Exercise directories have been flattened into numbered module folders; colliding exercise filenames carry numeric suffixes.
 
