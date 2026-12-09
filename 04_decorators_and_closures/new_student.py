@@ -21,3 +21,23 @@ class Student:
     def __post_init__(self):
         """Generates the login for the student after initialization."""
         self.login = self.name[0] + self.surname
+
+
+def main():
+    """Demonstrates the usage of the Student class."""
+
+    student = Student(name="Edward", surname="agle")
+    print(student)
+
+    # student = Student(name="Edward", surname="agle", id="toto")
+    # print(student)
+
+    # Error: id is not a valid argument for Student
+    # and is generated automatically.
+
+    # In a dataclass, fields with default values or default factories
+    # cannot be passed as arguments during initialization.
+
+
+if __name__ == "__main__":
+    main()

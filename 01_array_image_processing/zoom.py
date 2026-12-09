@@ -1,5 +1,6 @@
 import matplotlib.pyplot as plt
 import numpy as np
+from pathlib import Path
 
 from load_image import ft_load
 
@@ -17,8 +18,11 @@ def zoom_image(image: np.ndarray) -> np.ndarray:
 
 def main():
     """Load, crop, print, and display the animal image."""
+
     try:
-        image = ft_load("animal.jpeg")
+        images_dir_path = Path(__file__).parent / "images"
+        animal = str(images_dir_path / "animal.jpeg")
+        image = ft_load(animal)
 
         if image.size == 0:
             return
@@ -32,6 +36,9 @@ def main():
 
         plt.imshow(zoomed, cmap='gray')
         plt.tick_params(axis='both', labelsize=20)
+        plt.savefig(images_dir_path / "zoomed_animal.png", dpi=200,
+                    bbox_inches='tight')
+        print(f"Zoomed image saved as: {images_dir_path / 'zoomed_animal.png'}")
         plt.show()
 
     except Exception as error:

@@ -60,7 +60,8 @@ def convert_to_float(entry: str) -> float:
 def main():
     """Displays a graph of the population projections for Turkey vs France
     between 1800 and 2050."""
-    data_path = Path(__file__).resolve().parent / "population_total.csv"
+    data_dir_path = Path(__file__).parent / "data"
+    data_path = data_dir_path / "population_total.csv"
     df = load(str(data_path))
     if df is None:
         return
@@ -88,6 +89,10 @@ def main():
     plt.plot(years, population_france, lw=3, label="France")
     plt.legend(fontsize=15)
     plt.gca().yaxis.set_major_formatter(FuncFormatter(format_pop))
+
+    images_dir_path = Path(__file__).parent / "images"
+    plt.savefig(images_dir_path / "population_turkey_france.png",
+                dpi=200, bbox_inches='tight')
     plt.show()
 
 

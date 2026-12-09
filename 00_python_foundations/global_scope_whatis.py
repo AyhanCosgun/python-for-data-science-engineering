@@ -12,7 +12,3 @@ if len(sys.argv) != 1:
                 print("I'm Odd.")
         except ValueError:
             print("AssertionError: argument is not an integer")
-
-
-
-

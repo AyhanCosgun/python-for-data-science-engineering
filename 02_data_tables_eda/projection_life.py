@@ -15,13 +15,12 @@ def main():
     """Displays the projection of life expectancy in relation to the gross
     national product of the year 1900 for each country in the dataset."""
 
-    income_file = \
+    data_dir_path = Path(__file__).parent / "data"
+    income_file = data_dir_path / \
         "income_per_person_gdppercapita_ppp_inflation_adjusted.csv"
-    life_file = "life_expectancy_years.csv"
-    income_path = Path(__file__).resolve().parent / income_file
-    income = load(str(income_path))
-    life_path = Path(__file__).resolve().parent / life_file
-    life = load(str(life_path))
+    life_file = data_dir_path / "life_expectancy_years.csv"
+    income = load(str(income_file))
+    life = load(str(life_file))
 
     if income is None or life is None:
         return
@@ -54,6 +53,10 @@ def main():
         s=80
     )
     plt.legend(loc="upper left", fontsize=12)
+
+    images_dir_path = Path(__file__).parent / "images"
+    plt.savefig(images_dir_path / "life_expectancy_vs_income_1900.png",
+                dpi=200, bbox_inches='tight')
     plt.show()
 
 

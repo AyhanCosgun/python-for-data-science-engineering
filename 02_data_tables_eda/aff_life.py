@@ -5,8 +5,8 @@ from pathlib import Path
 
 def main():
     """Displays a graph of the life expectancy projections for Turkey."""
-    data_path = Path(__file__).resolve().parent / "life_expectancy_years.csv"
-    df = load(str(data_path))
+    data_dir_path = Path(__file__).parent / "data"
+    df = load(str(data_dir_path / "life_expectancy_years.csv"))
     if df is None:
         return
     if "country" not in df.columns:
@@ -24,6 +24,10 @@ def main():
     plt.ylabel("Life expectancy", fontsize=15)
     plt.tick_params(axis='both', labelsize=15)
     plt.plot(years, life_expectancy, lw=3)
+
+    images_dir_path = Path(__file__).parent / "images"
+    plt.savefig(images_dir_path / "life_expectancy_turkey.png",
+                dpi=200, bbox_inches='tight')
     plt.show()
 
 

@@ -1,4 +1,4 @@
-from s1_e7_1 import Baratheon, Lannister
+from s1_e7 import Baratheon, Lannister
 
 
 class King(Baratheon, Lannister):
@@ -38,3 +38,19 @@ class King(Baratheon, Lannister):
     def get_hairs(self) -> str:
         """A getter for hairs attribute"""
         return self.hairs
+
+
+def main():
+    """Demonstrates the creation and manipulation of a King character,
+    showcasing the diamond inheritance problem."""
+    Joffrey = King("Joffrey")
+    print(Joffrey.__dict__)
+    Joffrey.set_eyes("blue")
+    Joffrey.set_hairs("light")
+    print(Joffrey.get_eyes())
+    print(Joffrey.get_hairs())
+    print(Joffrey.__dict__)
+
+
+if __name__ == "__main__":
+    main()

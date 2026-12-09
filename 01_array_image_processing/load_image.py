@@ -1,5 +1,6 @@
 import numpy as np
 from PIL import Image
+from pathlib import Path
 
 
 def ft_load(path: str) -> np.ndarray:
@@ -19,3 +20,14 @@ def ft_load(path: str) -> np.ndarray:
     except Exception as e:
         print(f"Error: could not load image from path '{path}'.\n{e}")
         return np.array([])
+
+
+def main():
+
+    images_dir_path = Path(__file__).parent / "images"
+    lanscape = str(images_dir_path / "landscape.jpg")
+    print(ft_load(lanscape))
+
+
+if __name__ == "__main__":
+    main()

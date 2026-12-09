@@ -1,3 +1,4 @@
+from pathlib import Path
 import pandas as pd
 
 
@@ -16,3 +17,15 @@ def load(path: str) -> pd.DataFrame | None:
     except Exception as exc:
         print(f"Unexpected error loading dataset: {exc}")
         return None
+
+
+def main():
+    """Load and print the life expectancy dataset."""
+
+    data_dir_path = Path(__file__).parent / "data"
+    csv_path = str(data_dir_path / "life_expectancy_years.csv")
+    print(load(csv_path))
+
+
+if __name__ == "__main__":
+    main()

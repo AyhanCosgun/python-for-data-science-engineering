@@ -1,7 +1,25 @@
 import matplotlib.pyplot as plt
 import numpy as np
+from PIL import Image
+from pathlib import Path
 
-from load_image_1 import ft_load
+
+def ft_load_wp(path: str) -> np.ndarray:
+    """Loads an image from the specified path
+    and returns it as a NumPy array without printing its shape."""
+
+    if not isinstance(path, str) or not path:
+        print("Error: path must be a non-empty string.")
+        return np.array([])
+
+    try:
+        with Image.open(path) as img:
+            img = img.convert('RGB')
+            array = np.array(img)
+            return array
+    except Exception as e:
+        print(f"Error: could not load image from path '{path}'.\n{e}")
+        return np.array([])
 
 
 def manual_transpose(image: np.ndarray) -> np.ndarray:
@@ -30,8 +48,11 @@ def crop_image(image: np.ndarray) -> np.ndarray:
 
 def main():
     """Load, crop, print, and display the transposed animal image."""
+
     try:
-        image = ft_load("animal.jpeg")
+        images_dir_path = Path(__file__).parent / "images"
+        animal = str(images_dir_path / "animal.jpeg")
+        image = ft_load_wp(animal)
 
         if image.size == 0:
             return
@@ -48,6 +69,9 @@ def main():
 
         plt.imshow(transposed, cmap='gray')
         plt.tick_params(axis='both', labelsize=20)
+        plt.savefig(images_dir_path / "transposed_animal.png", dpi=200,
+                    bbox_inches='tight')
+        print(f"Transposed image saved as: {images_dir_path / 'transposed_animal.png'}")
         plt.show()
 
     except Exception as error:

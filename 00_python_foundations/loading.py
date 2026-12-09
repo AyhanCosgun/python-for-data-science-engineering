@@ -34,3 +34,19 @@ def ft_tqdm(lst: range):
 
         print(f'\r{prefix}{bar}{suffix}', end='', flush=True)
         yield elem
+
+
+def main():
+
+    from time import sleep
+    from tqdm import tqdm
+    for elem in ft_tqdm(range(333)):
+        sleep(0.005)
+    print()
+    for elem in tqdm(range(333)):
+        sleep(0.005)
+    print()
+
+
+if __name__ == "__main__":
+    main()

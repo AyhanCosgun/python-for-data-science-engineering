@@ -4,10 +4,16 @@ A small sample Python package for Python Piscine exercise 09.
 
 ## Installation
 
-Build the package:
+Firstly install "build" module if it does not exist in your env.
 
 ```bash
-python3 -m build
+pip install build
+```
+
+Build the package (in the directory that contains setup.py and pyproject.toml):
+
+```bash
+python -m build
 ```
 
 Install from the generated wheel:
@@ -47,13 +53,13 @@ MIT
 Remove the installed package from the current Python environment:
 
 ```bash
-python3 -m pip uninstall ft_package
+python -m pip uninstall ft_package
 ```
 
 Check that it was removed:
 
 ```bash
-python3 -m pip show ft_package
+python -m pip show ft_package
 ```
 
 ## Clean Build Files
